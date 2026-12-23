@@ -474,11 +474,16 @@ def page_report() -> None:
         "bl-txt-green" if ct.domain_recognized is True
         else ("bl-txt-red" if ct.domain_status == "Domain mismatch" else "bl-txt-amber")
     )
+    page_type_sub = (
+        ct.page_type
+        if ct.page_type not in ("Unknown", "")
+        else ("Controlled test image" if result.is_demo_mode else "Page type undetermined")
+    )
     with k1:
         _html(
             f'<div class="bl-panel"><div class="bl-metric-label">Identified Bank</div>'
             f'<div class="bl-metric-value" style="font-size:16.5px;">{_esc(ev.identified_bank_name)}</div>'
-            f'<div class="bl-metric-sub">{_esc(ct.page_type)}</div></div>'
+            f'<div class="bl-metric-sub">{_esc(page_type_sub)}</div></div>'
         )
     with k2:
         _html(

@@ -77,15 +77,20 @@ def build_side_by_side_png(
         x, y, bw, bh = logo_match_bbox
         p1 = (int(round(x * sx)), int(round(y * sy)))
         p2 = (int(round((x + bw) * sx)), int(round((y + bh) * sy)))
-        cv2.rectangle(probe_panel, p1, p2, (255, 165, 0), 2)
-        label_y = p2[1] + 15 if p1[1] < 24 else p1[1] - 6
+        cv2.rectangle(probe_panel, p1, p2, (0, 140, 255), 2)
+        tag = "Logo Match"
+        (tw, th), _ = cv2.getTextSize(tag, cv2.FONT_HERSHEY_SIMPLEX, 0.42, 1)
+        tx = max(4, min(panel_width - tw - 10, p1[0]))
+        ty_top = p2[1] + 4 if p1[1] < th + 10 else p1[1] - th - 8
+        ty_top = max(2, min(panel_height - th - 8, ty_top))
+        cv2.rectangle(probe_panel, (tx - 3, ty_top), (tx + tw + 5, ty_top + th + 6), (15, 39, 71), -1)
         cv2.putText(
             probe_panel,
-            "Logo Match Region",
-            (p1[0], min(panel_height - 6, max(16, label_y))),
+            tag,
+            (tx + 1, ty_top + th + 2),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.44,
-            (255, 195, 75),
+            0.42,
+            (255, 255, 255),
             1,
             cv2.LINE_AA,
         )

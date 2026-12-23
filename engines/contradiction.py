@@ -123,7 +123,7 @@ def _describe_visual_status(observation: ObservationResult, recognition: Recogni
     if not observation.success:
         return f"Unavailable ({observation.error_code or 'capture failed'})"
     if not recognition.rankings:
-        return "Unavailable (no reference screenshots available for comparison)"
+        return "Insufficient reference data"
     if not recognition.sufficient_evidence or recognition.best_match is None or recognition.best_match.overall_score is None:
         return "Insufficient evidence"
     score_pct = recognition.best_match.overall_score * 100
