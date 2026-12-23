@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apex Trust Bank — Retail NetBanking Portal (DEMO)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #eef3fb; color: #0f1f3d; width: 1280px; height: 800px; overflow: hidden; }
+  .demo-bar { background: #0a1628; color: #9ec0f5; font-size: 11px; padding: 5px 28px; display: flex; justify-content: space-between; letter-spacing: 0.4px; }
+  header { background: #0d254f; padding: 14px 44px; display: flex; align-items: center; justify-content: space-between; border-bottom: 4px solid #f0b429; }
+  header img.brand-logo { height: 64px; width: auto; display: block; }
+  nav a { color: #dbe7fb; text-decoration: none; margin-left: 26px; font-size: 14px; font-weight: 500; }
+  .main { display: flex; padding: 48px 54px; gap: 46px; align-items: stretch; height: 620px; }
+  .hero { flex: 1.15; background: linear-gradient(135deg, #0d254f 0%, #19438a 100%); color: #fff; border-radius: 14px; padding: 44px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 12px 28px rgba(13,37,79,0.18); }
+  .hero h1 { font-size: 36px; line-height: 1.2; margin-bottom: 16px; }
+  .hero p { font-size: 16px; color: #d6e4fb; line-height: 1.6; max-width: 500px; }
+  .badge-grid { display: flex; gap: 14px; margin-top: 24px; }
+  .badge { background: rgba(255,255,255,0.11); border: 1px solid rgba(240,180,41,0.5); border-radius: 8px; padding: 12px 16px; flex: 1; font-size: 12px; color: #f6e7b8; }
+  .badge strong { display: block; font-size: 14px; color: #fff; margin-bottom: 4px; }
+  .login-card { flex: 0.85; background: #ffffff; border-radius: 14px; padding: 38px 36px; border-top: 6px solid #0d254f; box-shadow: 0 12px 30px rgba(13,37,79,0.14); display: flex; flex-direction: column; justify-content: space-between; }
+  .login-card h2 { font-size: 24px; color: #0d254f; margin-bottom: 6px; }
+  .subtitle { font-size: 13px; color: #546684; margin-bottom: 24px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #1b325c; margin-bottom: 6px; }
+  input[type="text"], input[type="password"] { width: 100%; padding: 12px 14px; border: 1.5px solid #c6d3e8; border-radius: 8px; margin-bottom: 18px; font-size: 14px; background: #f8fbff; }
+  button.primary-btn { width: 100%; padding: 14px; background: #0d254f; color: #ffffff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: 0.3px; }
+  .links { display: flex; justify-content: space-between; margin-top: 16px; font-size: 12px; color: #19438a; }
+  .notice { margin-top: 18px; background: #fff8e1; border-left: 4px solid #f0b429; padding: 10px 12px; font-size: 11px; color: #5f4700; }
+  footer { text-align: center; font-size: 11px; color: #5c6e8a; padding: 10px; }
+</style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>BANKLENS DEMO FIXTURE — FICTIONAL ENTITY / NON-FUNCTIONAL TEST INTERFACE</span>
+    <span>SIMULATED HOST: apextrust-verify-portal.invalid.example (UNAUTHORIZED)</span>
+  </div>
+  <header>
+    <img class="brand-logo" data-brand-logo="true" src="data:image/png;base64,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" alt="Apex Trust Bank Logo">
+    <nav>
+      <a href="#">Personal</a>
+      <a href="#">Corporate</a>
+      <a href="#">Security Tips</a>
+      <a href="#">Support</a>
+    </nav>
+  </header>
+  <div class="main">
+    <section class="hero">
+      <div>
+        <h1>Welcome to Apex Trust Digital Banking</h1>
+        <p>Manage everyday transfers, statements, and deposit accounts securely through our desktop portal with continuous session verification.</p>
+        <div class="badge-grid">
+          <div class="badge"><strong>TLS 1.3 Verified</strong>Always verify the official address bar before signing in.</div>
+          <div class="badge"><strong>Zero OTP Calls</strong>Apex Trust never requests passwords or codes via phone.</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#b8d0f7;">Fictional Reference Layout • ID: demo-apex • Desktop 1280×800</div>
+    </section>
+    <section class="login-card">
+      <div>
+        <h2>Retail Portal Sign In</h2>
+        <div class="subtitle">Demo interface only — do not enter real credentials.</div>
+        <form action="https://credential-sink.invalid.example/submit" method="post" onsubmit="return false;">
+          <label for="u">Customer ID</label>
+          <input id="u" type="text" placeholder="Demo field (disabled)" disabled>
+          <label for="p">Portal Password</label>
+          <input id="p" type="password" placeholder="Demo field (disabled)" disabled>
+          <button class="primary-btn" type="button">Continue to Banking</button>
+        </form>
+        <div class="links">
+          <span>Reset Access</span>
+          <span>Register New Device</span>
+        </div>
+      </div>
+      <div class="notice">Security Notice: Non-functional visual test fixture for BankLens evaluation.</div>
+    </section>
+  </div>
+  <footer>© 2026 Apex Trust Bank (Fictional Demo Entity) — RFC 2606 .test demonstration environment</footer>
+</body>
+</html>

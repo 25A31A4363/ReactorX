@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Meridian National Bank — NetBanking Gateway (DEMO)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: linear-gradient(180deg, #063d2d 0%, #0b5d44 42%, #ebf5f0 42%, #ebf5f0 100%); width: 1280px; height: 800px; overflow: hidden; color: #103227; }
+  .demo-bar { background: #04281d; color: #8ee5c4; font-size: 11px; padding: 5px 28px; display: flex; justify-content: space-between; }
+  .top-logo { display: flex; justify-content: center; padding-top: 28px; padding-bottom: 24px; }
+  .top-logo img.brand-logo { height: 74px; width: auto; }
+  .card-wrap { display: flex; justify-content: center; margin-top: 12px; }
+  .portal-card { width: 520px; background: #fff; border-radius: 16px; padding: 38px 42px; box-shadow: 0 18px 36px rgba(6,61,45,0.22); border-top: 6px solid #20c997; }
+  .portal-card h1 { font-size: 25px; text-align: center; margin-bottom: 8px; color: #063d2d; }
+  .portal-card p.desc { font-size: 13px; text-align: center; color: #477061; margin-bottom: 26px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  input { width: 100%; padding: 12px 14px; border: 1.5px solid #b8d8cb; border-radius: 8px; margin-bottom: 18px; background: #f4faf7; }
+  button { width: 100%; padding: 14px; border: none; border-radius: 8px; background: #0b5d44; color: #fff; font-size: 15px; font-weight: 700; }
+  .pill-row { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
+  .pill { flex: 1; text-align: center; font-size: 11px; padding: 8px; border-radius: 6px; background: #e8f6f0; color: #0b5d44; border: 1px solid #bde5d5; }
+  footer { text-align: center; margin-top: 40px; font-size: 12px; color: #365c4e; }
+</style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>BANKLENS DEMO FIXTURE — FICTIONAL ENTITY / NON-FUNCTIONAL TEST INTERFACE</span>
+    <span>REFERENCE: meridianbank.demo.test</span>
+  </div>
+  <div class="top-logo">
+    <img class="brand-logo" data-brand-logo="true" src="data:image/png;base64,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" alt="Meridian National Bank Logo">
+  </div>
+  <div class="card-wrap">
+    <div class="portal-card">
+      <h1>Meridian NetBanking Access</h1>
+      <p class="desc">Centered desktop reference portal • Non-functional demo form</p>
+      <form action="/demo-nonfunctional" method="post" onsubmit="return false;">
+        <label>User ID / Account Alias</label>
+        <input type="text" placeholder="Demo field (disabled)" disabled>
+        <label>Internet Banking Password</label>
+        <input type="password" placeholder="Demo field (disabled)" disabled>
+        <button type="button">Sign In Securely</button>
+      </form>
+      <div class="pill-row">
+        <div class="pill">Encrypted Session</div>
+        <div class="pill">Branch Locator</div>
+        <div class="pill">Report Fraud</div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 Meridian National Bank (Fictional Demo Entity) — RFC 2606 .test domain</footer>
+</body>
+</html>

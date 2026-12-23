@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Account Verification Update — Apex Trust (DEMO)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #d8dee8; width: 1280px; height: 800px; overflow: hidden; color: #1c2738; }
+  .demo-bar { background: #3b1111; color: #fecaca; font-size: 11px; padding: 5px 28px; display: flex; justify-content: space-between; }
+  .wrap { display: flex; justify-content: center; align-items: center; height: 740px; flex-direction: column; }
+  .card { width: 470px; background: #ffffff; border-radius: 10px; padding: 34px; box-shadow: 0 12px 24px rgba(0,0,0,0.12); border: 2px solid #9aa8bd; }
+  .logo-box { background: #0d254f; padding: 12px 18px; border-radius: 8px; display: flex; justify-content: center; margin-bottom: 20px; }
+  .logo-box img.brand-logo { height: 58px; width: auto; }
+  h2 { font-size: 20px; text-align: center; margin-bottom: 8px; color: #8c2222; }
+  p { font-size: 13px; text-align: center; color: #526073; margin-bottom: 20px; }
+  input { width: 100%; padding: 11px 12px; border: 1px solid #9ca8b8; border-radius: 6px; margin-bottom: 14px; background: #f5f7fa; }
+  button { width: 100%; padding: 12px; background: #c2410c; color: #fff; border: none; border-radius: 6px; font-weight: 700; font-size: 14px; }
+  .foot { margin-top: 16px; font-size: 11px; text-align: center; color: #66758a; }
+</style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>BANKLENS DEMO FIXTURE — SCENARIO 3 (PARTIAL MATCH / ALTERED LAYOUT)</span>
+    <span>SIMULATED HOST: secure-auth-update.invalid.example</span>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="logo-box">
+        <img class="brand-logo" data-brand-logo="true" src="data:image/png;base64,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" alt="Apex Trust Bank Logo">
+      </div>
+      <h2>Urgent Account Check (Simulated)</h2>
+      <p>Retains reference logo inside a different layout and orange/grey colour scheme.</p>
+      <form action="https://data-drop.invalid.example/collect" method="post" onsubmit="return false;">
+        <input type="text" placeholder="Demo field (disabled)" disabled>
+        <input type="password" placeholder="Demo field (disabled)" disabled>
+        <button type="button">Verify Now</button>
+      </form>
+      <div class="foot">Non-functional test interface — no credentials collected.</div>
+    </div>
+  </div>
+</body>
+</html>

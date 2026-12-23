@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Solstice Federal Bank — Client Access (DEMO)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { display: flex; flex-direction: column; width: 1280px; height: 800px; overflow: hidden; background: #faf5f3; color: #2b1414; }
+  .demo-bar { background: #260d0f; color: #f6c2b8; font-size: 11px; padding: 5px 28px; display: flex; justify-content: space-between; }
+  .layout { display: flex; flex: 1; }
+  aside { width: 450px; background: linear-gradient(160deg, #5e1722 0%, #8e2436 100%); color: #fff; padding: 40px 38px; display: flex; flex-direction: column; justify-content: space-between; border-right: 6px solid #f59e0b; }
+  aside img.brand-logo { height: 70px; width: auto; }
+  aside h1 { font-size: 32px; line-height: 1.25; margin-top: 32px; margin-bottom: 14px; }
+  aside p { font-size: 15px; color: #f9d8dd; line-height: 1.6; }
+  .stats { border-top: 1px solid rgba(255,255,255,0.22); padding-top: 20px; font-size: 12px; color: #fde68a; }
+  main { flex: 1; padding: 76px 104px; display: flex; flex-direction: column; justify-content: center; }
+  .box { background: #fff; border-radius: 12px; padding: 40px; border: 1px solid #e7d5d7; box-shadow: 0 10px 26px rgba(94,23,34,0.10); }
+  .box h2 { font-size: 26px; color: #5e1722; margin-bottom: 8px; }
+  .box p { font-size: 13px; color: #6c4d52; margin-bottom: 24px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #47141d; margin-bottom: 6px; }
+  input { width: 100%; padding: 13px 14px; border: 1.5px solid #dec6c9; border-radius: 8px; margin-bottom: 18px; background: #fff9f9; }
+  button { width: 100%; padding: 14px; background: #8e2436; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; }
+  .warn { margin-top: 18px; font-size: 11px; color: #7c4d00; background: #fef3c7; border-left: 4px solid #f59e0b; padding: 10px 12px; }
+</style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>BANKLENS DEMO FIXTURE — FICTIONAL ENTITY / NON-FUNCTIONAL TEST INTERFACE</span>
+    <span>REFERENCE: solsticefederal.demo.test</span>
+  </div>
+  <div class="layout">
+    <aside>
+      <div>
+        <img class="brand-logo" data-brand-logo="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAABUCAIAAAB8wnnEAAAMgElEQVR4nO2dfVhUVR7H77y/MTC8yIuJpiCKqIDIi6L4sqZiFmlLWo9JmangtrW2bAJb2lqS1kNl7VJba+XmG4qrydqjaSz6mKihIQoCgkkQIG8zA/PCMHNnH547Xa4zvAwzd+7cO/w+D3+ce+659/z443u+55x7zhnWWr8JCAAAzITt7AAAALAdEDAAMBgQMAAwGBAwADAYEDAAMBgQMAAwGBAwADAYEDAAMBgQMAAwGBAwADAYEDAAMBgQMAAwGBAwADAY5ws4N7vZ2SEAAFNhOXE7oZl0UzP8nBUJADAUJwh4SMulQMnQdgCuAdfp0v10ZxiCIBszb5kVA0MGALoI2FK6mG6HlDEoGQCcJuBBLLdf8FtgyADgTAEPablENmbeAkMGAOcLeLiWOzhgyABA0Sy0zdLFe8tDFib2q3Fsm+uCWWjANXBIF9pmy7Xytf0qGQBGIOSsxCIa2rDUS5Si9bIkVgELuYCRDJsR3uvEigDAxbvQNnugpeVaTkdbGQBlqz68RgcsePbpsITZ/kHjRVIpiqJdbe2/lFf+dLbw7N59ZoXHR0yPT14RGh/nGeAnEIuxktdOf3f+4FG9TkcsKfXy/Lj8RyxderYwZ8162wLY9PecWU8mDflflBWef+/p562pVCKTJTyTPHXenNEhwe7eXga9Xq3ovF9XV3npSv47OWaRW1J0IG/vlowh4wFoMQam2BU/3RlG8WB47urfP7d7B5fPx3PYHI7M30/m7xcQEkQUsFAiXpfzTmzSo8THsZLTFiY89nLaPza9XH2lxHEBkMKSjetWpr8idJPgOVw+XyAWewb4BUWGYwIGRuhupIG0Z5smKRgJT4qLeSEnmyiegRC6SbK+yTNTLxGv0QFbj349Ze5sBwVgPywWa8Oe9555M4uoXsAFHdi5c0hUmnBi2noW29TelRWeP7b7g4bKaqPR6DsuMDQ+LiwhHi/5wvvvjA0LxdKKlta8HbtKzxZ2qzXjpoclZ/55UlwMZmVpn+7JTFiibG0jMYBPNm/5ZPMW/JF3iwt9Hx6LIIhG2bkpJML6fzbp1Zfin1qBX17KP1G472BdeYURRb3HPBQ8c0bC08mWTw3e+Qdo3YW2efK537s0HAkHTpmMp/+dub357j0sXX+7qv521Xf/MnVfg6IiYx5bhqU1ys63k1Y11/6MXVZfKdmdvHbrsQMTo2dgo8elqevzduwiNwD78Qkc8/jLm/HLz1957cKho/hlQ2V1Q2V10f7DZFUHOK0LTYdPOJQNvLVdKjwdn7xyoGILU57B0yf35OLqxdD39Bzc9jZ+OSd5BekB2M/i9SkcnqllLzqQR1Qv4JpjYBLt1/oyFEOcc0ra8of0Q18Gz4y0LEYc2V7KP2FZoObaTx2NpobPw3eUf9B4cgOwn+mL5uPpM5996YgqANc5UofE5sOhPYLjOR+p5HL8cur8ua8XHH294Gj4ogV4Jk8g8Arwx9Iquby9sanfVzVUVeNpvDwpAdgPh8cNCDKtrtV2qeorKq1/NnzRgq+aaoh/48OnkRgbQKaAbVOL9dZKNxOWNzXvWP5UY00tMTN4ZuSWrz//495ckbu096uppwy/pensGuhVWsItgURCYgD24+bpiae7CO0F4LIOTKtFUQ414cY7NVnzlu59NdNsZBu1bHH6oS/ZHI5Oo7FGmQKxGE+r5QoSA0DsxtDTg6dF8A3JVQVMh+krpzQiBr2haP/h1+IXfbB2Q0NlX084aEbEjMRH1Aplt1qN5Ui9PD18R/X7koCJfTvA7tfVkRgAYjcqhVL/m4YlMplP4Bjrny09W5jiH0T8u1taZn9IgAMdmPTpK3vKU9a4GI3G62fObV/yxO0fLuOZIdFRCIJUFl/Fc/pdy/Hw9Km4KhpravEJLbICsBMjitaUXMcv569ZZf87AcfhCpNY1Jjw6m0ZZuNMnVZb8u0Z/BJbZXHhUD6ek7TlJZ8xDxEf4fJ4a956A78s3HeQ9ADsp/h4AZ5elrZhypxZpLwWcARsGk5f0dOEIxYvfPfS98tf2vRQSDBPIBC5S6ctTFiy4Xm8wK/VdxAEuVrwbe31UizHzVOWdTIv7onlYg93vlA4eVbs1vz9E2NMPtlYU1v41QHSA7Cf8weOtNz7BUtzeNxXD36x+o2tgVMm8wQCiYfH2LDQR15Yu+3bY6TUBThzJRatpq8oWFkp9fZKzkpPzkq3vKVsbbty4hTWBf1oXdobp455BvQuC/MK8E/95EPL8l0d8j3Ppeq02oE+xhBz8IWQ1gRgP3qdbs+61Kxv8oSS3sk2Lo+XmPZiYtqLZmWsiRxBkBT/IFKiAshxYCrt155nqZxmU7S0fpCyUaUwzSe3NzZtT1xReblvMGzGzzdubl/6BFmGaRmA/dTdqvjbspUNVaRFCNDOgelmv4424Q9TNs1ZtXJiTJSXv7+Hrw9qQOXN91vrG8oKzxftP2z21Vfe1LwzafX0hfPiVjwWEjPTw9cHYbGULa13Sn66evJUyakzRqPRoQHYT0Nlddb8xOhHl0YtWxw0I0Lq480XCnQabXtjY93NiutnzpFbHUDRoXY2nJ5DiqJsqGuQvQ1wqB0wQrvQTPnFE6bECQD2YNeHByq3JTB0CwQA0E7A9Dc3+kcIAKRg76f/Ibfm2/l+Z9UFAK4sYDpbHJ1jAwDGLKV0hCWSexQeADAdEgRMK/GA/QIjCtsXcqRm+A2+2omylR60akEAgHldaJpICOwXGGnYtZlhSBOmACrbjuyMFpk7iqX3HXW/VCIaKAdFkU4Vu6qGX3DO7X5r70EZA5U0GpH7bZxjp6Q3KgR4Rdv+1Hazip//377Ng9kZLdkfeys7+2lwh1XjrSrB1/nuxMfTU9sVSvY/95sOA1oYr06I1Xh7GTq72MUlwoJzbqjpHcCI+XlRF7bf13aOMlNRvzlqNcvHy5AQp/lLavvOj7za5ZyBSqrU7KmTup9fpUh/a5Rez0IQZOzoHpWGFTWt+9gpqZUrpq2vMTRYJxIaNVqW6azp0Xo/H4NCaSqTtKQrcqr2wH/c79XzfH0Mqx5XPitTfnXkAcEDrilg7DR2mvSlnY7ewGpq4eadlErE6O/mqI8UDHjinMGAlJYLdD0sdzcUU110pPZamTAirHtysK6imk9ujRV3+HEzNIU/mA7lmj9LXVouEAl7TdZDii6YrX7rQ+/W9t4wfvmVm7tPtiO9NcBP3NjsOg29i8F2jWEnTcKwpOSGcMLYvmPiLOFyjLNnahRKdoeiVzYsFhI9XVt2W1BWIYiJ0JBe44XLormxptdKxGjQw7qblaaue8gEXe09HqZeDJWaXVEtCJnQz9ZfgCaQ2bKOBPvdldmCJf6626etg9NvDhFlF1soMA7+bHkVf89eT6y3PClIp9GyW9o4N27zH13UdfC4Uddj6u5ayeA1Nt3nKjrZIRN0VbX82VHay9dF+BBX6oZijQgRuZItFg575yPAJAETp7Ko3CSMtxdU2q81Y2Ai3p4G+W93+33W3Q1NS5FLJWiXqvdWbGSv/SII0tzCVSjZ4VO6r5YKhxXh4DX2nphzSZwQq6m+y58drXn/M8/xgSa7VmtYHu4Gs8Iyd/RX6D+PnJVYlJkwU9w+IVZzo7xvetmS+kZuwVlJ8vLO3h924BkjwrSPJKhys5tzs5t9fQwxkVrSayytEIwb0xMbqalv5BLlXVXLnzi+x9OjT8MSMTopSFdZQ8UPmgLOFDDRAymQlpW79p0Ij2sMHK3fsEbO4RgvXBYNXrj4mkjmgYZN6g4P7VYoOWmZfqkZvX9v5niHBne7SVBya0RR5IcS0arHO88XP1CsXc65eFW0+Tn5hLE9Ar5x3JietLXyH0uFxFExQDe4jhOYI7rTNDRefJz5/UUxNve7K7MFRZG2Ds6PN4RfHJboDayBSmKgKHLitNuTiV2tHZyiYhH+6aiphVtxRxAdrsUmjfHHj592O/2/B372Ybg1XrwiigzTVt81t9YjBdLF81TrVitk7oYOJefiFdHpIviBb9c6Umdw+l3XQYqSLaVrj/fCkTqAa0CyA2OiMpOHnYZMrnQBwJVwSBcaFxhRycOVcb+9ZZAuABBx7AobS0O2RsYgXQCwEiqWyA0kY0slQ28ZAIYFdWtcBx8eg3QBwAaoXqQ+yPDYsgwAAJR+Rhou8DkHABgsYIzc7GZwXQBgqoABAKDdsbIAADgaEDAAMBgQMAAwGBAwADAYEDAAMBgQMAAwGBAwADAYEDAAMBgQMAAwGBAwADAYEDAAMBgQMAAgzOX/9KMTPE4sarUAAAAASUVORK5CYII=" alt="Solstice Federal Bank Logo">
+        <h1>Secure Client Workspace</h1>
+        <p>Check balances, review institutional alerts, and manage treasury settings from our verified portal.</p>
+      </div>
+      <div class="stats">
+        <strong>Independent Login Verification:</strong> Not configured in registry.<br>
+        Recovery returns institutional website only.
+      </div>
+    </aside>
+    <main>
+      <div class="box">
+        <h2>Sign In to Solstice Federal</h2>
+        <p>Fictional offline test interface — zero credentials processed.</p>
+        <form action="/demo-nonfunctional" method="post" onsubmit="return false;">
+          <label>Client Access Code</label>
+          <input type="text" placeholder="Demo field (disabled)" disabled>
+          <label>Passphrase</label>
+          <input type="password" placeholder="Demo field (disabled)" disabled>
+          <button type="button">Access Account</button>
+        </form>
+        <div class="warn">Notice: This page is a non-functional BankLens demonstration artifact.</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

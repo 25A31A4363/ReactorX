@@ -1,0 +1,72 @@
+[
+  {
+    "bank_id": "sbi",
+    "kind": "homepage",
+    "requested_url": "https://sbi.bank.in/",
+    "captured": false,
+    "file": null,
+    "http_status": null,
+    "final_url": null,
+    "title": null,
+    "reason": "Page.goto: Timeout 20000ms exceeded."
+  },
+  {
+    "bank_id": "sbi",
+    "kind": "login",
+    "requested_url": "https://onlinesbi.sbi.bank.in/",
+    "captured": true,
+    "file": "references/real_banks/sbi/login.png",
+    "http_status": 200,
+    "final_url": "https://onlinesbi.sbi.bank.in/",
+    "title": "State Bank of India",
+    "reason": "Captured successfully",
+    "bytes": 145521
+  },
+  {
+    "bank_id": "hdfc",
+    "kind": "homepage",
+    "requested_url": "https://www.hdfc.bank.in/",
+    "captured": true,
+    "file": "references/real_banks/hdfc/homepage.png",
+    "http_status": 200,
+    "final_url": "https://www.hdfc.bank.in/",
+    "title": "Personal Banking & Netbanking Services | HDFC Bank",
+    "reason": "Captured successfully",
+    "bytes": 402182
+  },
+  {
+    "bank_id": "hdfc",
+    "kind": "login",
+    "requested_url": "https://now.hdfc.bank.in/",
+    "captured": true,
+    "file": "references/real_banks/hdfc/login.png",
+    "http_status": 200,
+    "final_url": "https://now.hdfc.bank.in/auth/realms/retail/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&state=TV96MDlFeGg1dm9ycHdkQ2dJczVLNG9VZnR6TGNpdGdQU2ZJUlhUbUNTNHh2&redirect_uri=https%3A%2F%2Fnow.hdfc.bank.in%2Fretail-app%2Fselect-context&scope=openid&code_challenge=IQppteoDdctDZ7kO5BQniq04N7Ir_G7s5_wtjGUhD5g&code_challenge_method=S256&nonce=TV96MDlFeGg1dm9ycHdkQ2dJczVLNG9VZnR6TGNpdGdQU2ZJUlhUbUNTNHh2",
+    "title": "Sign in to HDFC Net Banking",
+    "reason": "Captured successfully",
+    "bytes": 69287
+  },
+  {
+    "bank_id": "icici",
+    "kind": "homepage",
+    "requested_url": "https://www.icici.bank.in/",
+    "captured": true,
+    "file": "references/real_banks/icici/homepage.png",
+    "http_status": 200,
+    "final_url": "https://www.icici.bank.in/",
+    "title": "ICICI Bank - Personal, Business, Corporate and NRI Banking Online",
+    "reason": "Captured successfully",
+    "bytes": 999237
+  },
+  {
+    "bank_id": "icici",
+    "kind": "login",
+    "requested_url": "https://retailnetbanking.icici.bank.in/",
+    "captured": false,
+    "file": null,
+    "http_status": 200,
+    "final_url": "https://retailnetbanking.icici.bank.in/login-page",
+    "title": "ICICI Bank - Login to Net Banking",
+    "reason": "Bot/access-control challenge or CAPTCHA detected; stopped without bypassing."
+  }
+]

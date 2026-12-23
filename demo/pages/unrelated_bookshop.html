@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Harbor Books & Coffee — Independent Catalog</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Georgia, serif; }
+  body { background: #fdf6ec; color: #3a2618; width: 1280px; height: 800px; overflow: hidden; }
+  .banner { background: #5a3825; color: #fce8d5; padding: 28px 68px; display: flex; justify-content: space-between; align-items: center; }
+  .banner h1 { font-size: 30px; }
+  .hero { padding: 48px 68px; background: #f2dfc8; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px dashed #c89d7c; }
+  .hero h2 { font-size: 40px; margin-bottom: 12px; color: #472814; }
+  .hero p { font-size: 17px; max-width: 600px; line-height: 1.5; color: #613d26; }
+  .badge { background: #d97706; color: #fff; padding: 18px 26px; border-radius: 50%; font-size: 16px; font-weight: bold; text-align: center; }
+  .shelves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 44px 68px; }
+  .book { background: #fff; border: 1px solid #e0c8b0; border-radius: 8px; padding: 20px; height: 270px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover { height: 140px; border-radius: 6px; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: bold; }
+  .author { font-size: 13px; color: #7a553d; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <h1>Harbor Books &amp; Coffee</h1>
+    <div style="font-size:14px;">Fiction • Essays • Roast Menu • Reading Room</div>
+  </div>
+  <div class="hero">
+    <div>
+      <h2>Autumn Reading Recommendations</h2>
+      <p>Browse curated novels, coastal architecture photo books, and single-origin espresso pours at our neighborhood bookstore.</p>
+    </div>
+    <div class="badge">Open Daily<br>9 AM – 8 PM</div>
+  </div>
+  <div class="shelves">
+    <div class="book"><div class="cover" style="background:#7c2d12;"></div><div class="title">The Lighthouse Keeper</div><div class="author">E. Mercer</div></div>
+    <div class="book"><div class="cover" style="background:#365314;"></div><div class="title">Botanical Trails</div><div class="author">S. Rao</div></div>
+    <div class="book"><div class="cover" style="background:#9a3412;"></div><div class="title">Paper &amp; Press</div><div class="author">L. Kim</div></div>
+    <div class="book"><div class="cover" style="background:#854d0e;"></div><div class="title">Morning Brews</div><div class="author">D. Patel</div></div>
+  </div>
+</body>
+</html>

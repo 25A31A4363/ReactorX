@@ -1,0 +1,96 @@
+{
+  "description": "Offline BankLens demonstration scenarios using fictional bank identities and non-functional test interfaces. All scores and classifications are computed dynamically.",
+  "scenarios": [
+    {
+      "id": "scenario_1_genuine_match",
+      "number": 1,
+      "title": "Genuine Reference Page — Recognized Identity",
+      "short_label": "1. Genuine Match",
+      "page_file": "apex_genuine.html",
+      "simulated_url": "https://apextrust.demo.test/login",
+      "simulated_hostname": "apextrust.demo.test",
+      "expected_classification": "Official domain recognized",
+      "expected_bank_id": "demo-apex",
+      "expected_recovery": false,
+      "description": "Official Apex Trust Bank (Demo) layout served under its recognized verified domain apextrust.demo.test."
+    },
+    {
+      "id": "scenario_2_impersonation_clone",
+      "number": 2,
+      "title": "Visual Impersonation — Unauthorized Domain",
+      "short_label": "2. Visual Impersonation",
+      "page_file": "apex_impersonation.html",
+      "simulated_url": "https://apextrust-verify-portal.invalid.example/signin",
+      "simulated_hostname": "apextrust-verify-portal.invalid.example",
+      "expected_classification": "Suspected visual impersonation",
+      "expected_bank_id": "demo-apex",
+      "expected_recovery": true,
+      "description": "High-similarity clone of Apex Trust Bank (Demo) hosted on an unrecognized lookalike domain with a tampered form target."
+    },
+    {
+      "id": "scenario_3_partial_match",
+      "number": 3,
+      "title": "Partially Matching Login Interface",
+      "short_label": "3. Partial Match",
+      "page_file": "apex_partial.html",
+      "simulated_url": "https://secure-auth-update.invalid.example/verify",
+      "simulated_hostname": "secure-auth-update.invalid.example",
+      "expected_classification": "Suspected visual impersonation",
+      "expected_bank_id": "demo-apex",
+      "expected_recovery": true,
+      "description": "Altered layout and shifted palette retaining the Apex Trust Bank (Demo) logo on an unauthorized domain."
+    },
+    {
+      "id": "scenario_4_unrelated_site",
+      "number": 4,
+      "title": "Completely Unrelated Website",
+      "short_label": "4. Unrelated Site",
+      "page_file": "unrelated_bookshop.html",
+      "simulated_url": "https://harbor-books-catalog.invalid.example/",
+      "simulated_hostname": "harbor-books-catalog.invalid.example",
+      "expected_classification": "Inconclusive",
+      "expected_bank_id": null,
+      "expected_recovery": false,
+      "description": "Non-banking bookshop storefront with unrelated colours, layout, and branding."
+    },
+    {
+      "id": "scenario_5_visual_update",
+      "number": 5,
+      "title": "Recognized Bank — Updated Visual Design",
+      "short_label": "5. Visual Update",
+      "page_file": "apex_redesigned.html",
+      "simulated_url": "https://apextrust.demo.test/v2-portal",
+      "simulated_hostname": "apextrust.demo.test",
+      "expected_classification": "Official domain recognized",
+      "expected_bank_id": null,
+      "expected_recovery": false,
+      "description": "Redesigned interface hosted on Apex Trust Bank's verified domain, demonstrating lower visual similarity handling."
+    },
+    {
+      "id": "scenario_6_unavailable",
+      "number": 6,
+      "title": "Website Unavailable — Capture Failure",
+      "short_label": "6. Capture Failure",
+      "page_file": null,
+      "simulated_url": "http://127.0.0.1:__CLOSED_PORT__/login",
+      "simulated_hostname": "127.0.0.1",
+      "expected_classification": "Unable to capture",
+      "expected_bank_id": null,
+      "expected_recovery": false,
+      "description": "Unreachable local endpoint verifying graceful timeout/connection error handling without fabricated scores."
+    },
+    {
+      "id": "scenario_7_solstice_recovery",
+      "number": 7,
+      "title": "Verified Destination Recovery (Solstice Federal)",
+      "short_label": "7. Destination Recovery",
+      "page_file": "solstice_impersonation.html",
+      "simulated_url": "https://solstice-kyc-alert.invalid.example/access",
+      "simulated_hostname": "solstice-kyc-alert.invalid.example",
+      "expected_classification": "Suspected visual impersonation",
+      "expected_bank_id": "demo-solstice",
+      "expected_recovery": true,
+      "description": "Clone of Solstice Federal Bank (Demo) demonstrating verified institutional URL recovery when login URL is not independently verified."
+    }
+  ]
+}

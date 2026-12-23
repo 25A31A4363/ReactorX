@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.1",
+  "description": "BankLens Trusted Bank Identity Registry (Team Reactor X). Main supported registry holds State Bank of India, HDFC Bank, and ICICI Bank with independently verified .bank.in domains and authorized blank public reference captures. Synthetic demo fixtures are kept strictly separate in demo_sandbox.",
+  "last_registry_update": "2026-12-23",
+  "banks": [
+    {
+      "bank_id": "sbi",
+      "bank_name": "State Bank of India",
+      "short_name": "SBI",
+      "environment": "verified_registry",
+      "reference_logo": "references/real_banks/sbi/logo.png",
+      "reference_screenshots": [
+        "references/real_banks/sbi/homepage.png",
+        "references/real_banks/sbi/login.png"
+      ],
+      "verified_domains": [
+        "sbi.bank.in",
+        "onlinesbi.sbi.bank.in",
+        "onlinesbi.sbi",
+        "sbi.co.in"
+      ],
+      "official_website_url": "https://sbi.bank.in/",
+      "official_login_url": "https://onlinesbi.sbi.bank.in/",
+      "login_url_independently_verified": true,
+      "verification_source": "Authoritative SBI .bank.in portal verified via live HTTPS capture and official documentation (2026-12-23)",
+      "last_verified_date": "2026-12-23",
+      "supported_layouts": [
+        "institutional_homepage",
+        "internet_banking_portal"
+      ],
+      "logo_region_hint": [0.01, 0.01, 0.14, 0.09],
+      "notes": "Blank unauthenticated public captures of sbi.bank.in and onlinesbi.sbi.bank.in (HTTP 200). Zero credentials used."
+    },
+    {
+      "bank_id": "hdfc",
+      "bank_name": "HDFC Bank",
+      "short_name": "HDFC",
+      "environment": "verified_registry",
+      "reference_logo": "references/real_banks/hdfc/logo.png",
+      "reference_screenshots": [
+        "references/real_banks/hdfc/homepage.png",
+        "references/real_banks/hdfc/login.png"
+      ],
+      "verified_domains": [
+        "hdfc.bank.in",
+        "now.hdfc.bank.in",
+        "hdfcbank.com"
+      ],
+      "official_website_url": "https://www.hdfc.bank.in/",
+      "official_login_url": "https://now.hdfc.bank.in/",
+      "login_url_independently_verified": true,
+      "verification_source": "Authoritative HDFC Bank .bank.in portal verified via live HTTPS capture and official documentation (2026-12-23)",
+      "last_verified_date": "2026-12-23",
+      "supported_layouts": [
+        "institutional_homepage",
+        "internet_banking_portal"
+      ],
+      "logo_region_hint": [0.12, 0.01, 0.26, 0.06],
+      "notes": "Blank unauthenticated public captures of www.hdfc.bank.in and now.hdfc.bank.in (HTTP 200). Zero credentials used."
+    },
+    {
+      "bank_id": "icici",
+      "bank_name": "ICICI Bank",
+      "short_name": "ICICI",
+      "environment": "verified_registry",
+      "reference_logo": "references/real_banks/icici/logo.png",
+      "reference_screenshots": [
+        "references/real_banks/icici/homepage.png"
+      ],
+      "verified_domains": [
+        "icici.bank.in",
+        "retailnetbanking.icici.bank.in",
+        "icicibank.com"
+      ],
+      "official_website_url": "https://www.icici.bank.in/",
+      "official_login_url": "https://retailnetbanking.icici.bank.in/",
+      "login_url_independently_verified": true,
+      "verification_source": "Authoritative ICICI Bank .bank.in portal verified via live HTTPS check and official documentation (2026-12-23)",
+      "last_verified_date": "2026-12-23",
+      "supported_layouts": [
+        "institutional_homepage"
+      ],
+      "logo_region_hint": [0.01, 0.06, 0.19, 0.13],
+      "notes": "Blank unauthenticated homepage captured (HTTP 200). retailnetbanking.icici.bank.in presented a bot/CAPTCHA check during automated capture and was stopped without bypassing."
+    },
+    {
+      "bank_id": "demo-apex",
+      "bank_name": "Apex Trust Bank (Synthetic Demo)",
+      "short_name": "Apex Trust",
+      "environment": "demo_sandbox",
+      "reference_logo": "references/demo/demo-apex/logo.png",
+      "reference_screenshots": [
+        "references/demo/demo-apex/login_desktop.png"
+      ],
+      "verified_domains": [
+        "apextrust.demo.test"
+      ],
+      "official_website_url": "https://apextrust.demo.test/",
+      "official_login_url": "https://login.apextrust.demo.test/",
+      "login_url_independently_verified": true,
+      "verification_source": "Synthetic offline demo fixture (Demo Mode only)",
+      "last_verified_date": "2026-12-23",
+      "supported_layouts": [
+        "desktop_split_card_login"
+      ],
+      "logo_region_hint": [0.04, 0.03, 0.30, 0.13],
+      "notes": "Kept solely for isolated offline synthetic tests; excluded from the main 3-bank registry."
+    },
+    {
+      "bank_id": "demo-meridian",
+      "bank_name": "Meridian National Bank (Synthetic Demo)",
+      "short_name": "Meridian National",
+      "environment": "demo_sandbox",
+      "reference_logo": "references/demo/demo-meridian/logo.png",
+      "reference_screenshots": [
+        "references/demo/demo-meridian/login_desktop.png"
+      ],
+      "verified_domains": [
+        "meridianbank.demo.test"
+      ],
+      "official_website_url": "https://meridianbank.demo.test/",
+      "official_login_url": "https://netbanking.meridianbank.demo.test/",
+      "login_url_independently_verified": true,
+      "verification_source": "Synthetic offline demo fixture (Demo Mode only)",
+      "last_verified_date": "2026-12-23",
+      "supported_layouts": [
+        "desktop_centered_portal_login"
+      ],
+      "logo_region_hint": [0.34, 0.05, 0.66, 0.16],
+      "notes": "Kept solely for isolated offline synthetic tests; excluded from the main 3-bank registry."
+    },
+    {
+      "bank_id": "demo-solstice",
+      "bank_name": "Solstice Federal Bank (Synthetic Demo)",
+      "short_name": "Solstice Federal",
+      "environment": "demo_sandbox",
+      "reference_logo": "references/demo/demo-solstice/logo.png",
+      "reference_screenshots": [
+        "references/demo/demo-solstice/login_desktop.png"
+      ],
+      "verified_domains": [
+        "solsticefederal.demo.test"
+      ],
+      "official_website_url": "https://solsticefederal.demo.test/",
+      "official_login_url": null,
+      "login_url_independently_verified": false,
+      "verification_source": "Synthetic offline demo fixture (Demo Mode only)",
+      "last_verified_date": "2026-12-23",
+      "supported_layouts": [
+        "desktop_sidebar_secure_login"
+      ],
+      "logo_region_hint": [0.05, 0.06, 0.34, 0.18],
+      "notes": "Kept solely for isolated offline synthetic tests; excluded from the main 3-bank registry."
+    }
+  ]
+}
