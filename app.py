@@ -19,6 +19,8 @@ if str(BASE_DIR) not in sys.path:
 
 from engines.config import (
     BANKS_DB_PATH,
+    BankLensConfig,
+    CaptureConfig,
     DEFAULT_CONFIG,
     has_usable_references,
     load_bank_registry,
@@ -66,11 +68,46 @@ CORPORATE_CSS = """
   section[data-testid="stSidebar"] {
     background-color: #F8FAFC;
     border-right: 1px solid #E2E8F0;
+    width: 220px !important;
   }
   section[data-testid="stSidebar"] .block-container {
-    padding-top: 1rem !important;
+    padding-top: 1.2rem !important;
     padding-left: 1rem !important;
     padding-right: 1rem !important;
+  }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    padding: 4px 2px !important;
+    font-size: 13.5px !important;
+    color: #1E293B !important;
+  }
+  .bl-sim-row {
+    margin: 7px 0;
+  }
+  .bl-sim-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: #334155;
+    margin-bottom: 3px;
+  }
+  .bl-sim-track {
+    width: 100%;
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bl-sim-fill {
+    height: 100%;
+    background: #0F2747;
+    border-radius: 3px;
+  }
+  .bl-sim-overall .bl-sim-head {
+    font-weight: 700;
+    color: #0F172A;
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px solid #E2E8F0;
   }
 
   html, body, [class*="css"] {
@@ -222,7 +259,7 @@ CORPORATE_CSS = """
 """
 st.markdown(CORPORATE_CSS, unsafe_allow_html=True)
 
-PAGES = ["Home", "Investigation Report", "Supported Banks"]
+PAGES = ["Home", "Report", "Banks"]
 
 
 def _init_state() -> None:
@@ -293,23 +330,15 @@ def _render_stage_list(container: Any, stage_states: List[Dict[str, Any]]) -> No
 def _sidebar() -> None:
     with st.sidebar:
         _html(
-            f'<div style="display:flex;align-items:center;gap:9px;padding-bottom:10px;'
-            f'border-bottom:1px solid #E2E8F0;margin-bottom:10px;">'
-            f'{LOGO_SVG}'
-            f'<div><div style="font-size:17px;font-weight:700;color:#0F2747;line-height:1.1;">BankLens</div>'
-            f'<div style="font-size:11px;color:#64748B;">Engineered by Reactor X</div></div></div>'
+            '<div style="padding:2px 0 12px 0;border-bottom:1px solid #E2E8F0;margin-bottom:10px;">'
+            '<div style="font-size:17px;font-weight:700;color:#0F2747;letter-spacing:-0.01em;line-height:1.15;">BankLens</div>'
+            '<div style="font-size:11px;color:#64748B;margin-top:2px;">Reactor X</div></div>'
         )
         idx = PAGES.index(st.session_state["active_page"])
         choice = st.radio("Navigation", PAGES, index=idx, label_visibility="collapsed")
         if choice != st.session_state["active_page"]:
             st.session_state["active_page"] = choice
             st.rerun()
-
-        st.markdown("---")
-        st.caption(
-            "Automatically compares against verified official references for "
-            "State Bank of India, HDFC Bank, and ICICI Bank."
-        )
 
 
 def _queue_url_scan(url: str) -> None:
@@ -428,9 +457,21 @@ def _execute_pending_job(pending: Dict[str, Any]) -> InvestigationResult:
             progress_callback=_on_stage,
         )
     else:
+        # Allow live public websites while keeping SSRF/private/metadata IP blocking strict
+        live_cfg = BankLensConfig(
+            weights=DEFAULT_CONFIG.weights,
+            thresholds=DEFAULT_CONFIG.thresholds,
+            capture=CaptureConfig(
+                timeout_ms=DEFAULT_CONFIG.capture.timeout_ms,
+                wait_after_load_ms=DEFAULT_CONFIG.capture.wait_after_load_ms,
+                allow_external_hosts=True,
+                allow_local_demo_server=True,
+            ),
+            registry_path=BANKS_DB_PATH,
+        )
         result = run_investigation(
             url=pending["url"],
-            config=DEFAULT_CONFIG,
+            config=live_cfg,
             environment_filter="verified_registry",
             is_demo_mode=False,
             progress_callback=_on_stage,
@@ -439,6 +480,37 @@ def _execute_pending_job(pending: Dict[str, Any]) -> InvestigationResult:
     progress_bar.empty()
     stage_box.empty()
     return result
+
+
+def _render_similarity_bars(ev: Any) -> None:
+    """Render compact horizontal similarity bars directly under the Side-by-Side comparison."""
+    comp_map = {c["key"]: c["score"] for c in (ev.component_scores or [])}
+    rows = [
+        ("Logo Similarity", comp_map.get("logo"), False),
+        ("Colour Similarity", comp_map.get("colour"), False),
+        ("Layout Similarity", comp_map.get("layout"), False),
+        ("Structural Similarity", comp_map.get("structural"), False),
+        ("Overall Visual Similarity", ev.overall_similarity_score, True),
+    ]
+    parts = ['<div class="bl-panel-subtle" style="margin-top:8px;padding:10px 14px;">']
+    for label, score, is_overall in rows:
+        if score is None:
+            pct_text = "N/A"
+            bar_w = 0.0
+        else:
+            val = max(0.0, min(100.0, score * 100.0))
+            pct_text = f"{val:.1f}%"
+            bar_w = val
+        cls = "bl-sim-row bl-sim-overall" if is_overall else "bl-sim-row"
+        parts.append(
+            f'<div class="{cls}">'
+            f'<div class="bl-sim-head"><span>{_esc(label)}</span>'
+            f'<span style="font-family:monospace;">{_esc(pct_text)}</span></div>'
+            f'<div class="bl-sim-track"><div class="bl-sim-fill" style="width:{bar_w:.1f}%;"></div></div>'
+            f'</div>'
+        )
+    parts.append("</div>")
+    _html("".join(parts))
 
 
 def page_report() -> None:
@@ -526,6 +598,7 @@ def page_report() -> None:
         with t1:
             if ev.side_by_side_png:
                 st.image(ev.side_by_side_png, width="stretch")
+                _render_similarity_bars(ev)
         with t2:
             if ev.diff_heatmap_png:
                 st.image(ev.diff_heatmap_png, width="stretch")

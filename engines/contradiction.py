@@ -30,8 +30,49 @@ from engines.recognition import RecognitionResult
 CLASSIFICATION_OFFICIAL = "Official domain recognized"
 CLASSIFICATION_IMPERSONATION = "Suspected visual impersonation"
 CLASSIFICATION_PARTIAL = "Possible partial impersonation"
+CLASSIFICATION_UNSUPPORTED_BANK = "Unsupported Bank"
+CLASSIFICATION_UNRECOGNIZED = "Unrecognized Website"
 CLASSIFICATION_INCONCLUSIVE = "Inconclusive"
-CLASSIFICATION_UNABLE_TO_CAPTURE = "Unable to capture"
+CLASSIFICATION_UNABLE_TO_CAPTURE = "Unable to Investigate"
+
+# Independently verified major banking domains outside the 3 supported banks (SBI, HDFC, ICICI).
+# Matched strictly by exact/label-boundary hostname — NEVER by substring or URL keywords.
+KNOWN_UNSUPPORTED_BANK_DOMAINS: Dict[str, str] = {
+    "axis.bank.in": "Axis Bank",
+    "axisbank.com": "Axis Bank",
+    "kotak.bank.in": "Kotak Mahindra Bank",
+    "kotak.com": "Kotak Mahindra Bank",
+    "pnb.bank.in": "Punjab National Bank",
+    "pnbindia.in": "Punjab National Bank",
+    "bankofbaroda.bank.in": "Bank of Baroda",
+    "bankofbaroda.in": "Bank of Baroda",
+    "canarabank.bank.in": "Canara Bank",
+    "canarabank.com": "Canara Bank",
+    "unionbankofindia.bank.in": "Union Bank of India",
+    "unionbankofindia.co.in": "Union Bank of India",
+    "idfcfirst.bank.in": "IDFC FIRST Bank",
+    "idfcfirstbank.com": "IDFC FIRST Bank",
+    "indusind.bank.in": "IndusInd Bank",
+    "indusind.com": "IndusInd Bank",
+    "yes.bank.in": "YES Bank",
+    "yesbank.in": "YES Bank",
+    "federal.bank.in": "Federal Bank",
+    "federalbank.co.in": "Federal Bank",
+    "bankofindia.bank.in": "Bank of India",
+    "bankofindia.co.in": "Bank of India",
+    "indianbank.bank.in": "Indian Bank",
+    "indianbank.in": "Indian Bank",
+}
+
+
+def _find_unsupported_bank(hostname: str) -> Optional[str]:
+    norm = normalize_hostname(hostname)
+    if not norm:
+        return None
+    for domain, bank_label in KNOWN_UNSUPPORTED_BANK_DOMAINS.items():
+        if norm == domain or norm.endswith("." + domain):
+            return bank_label
+    return None
 
 
 @dataclass
@@ -268,7 +309,34 @@ def detect_contradiction(
             missing_or_inconclusive=missing,
         )
 
-    # 2. Unrecognized hostname & capture failed -> Unable to capture
+    # 1b. Independently verified bank domain OUTSIDE the 3 supported banks -> Unsupported Bank
+    unsupported_name = _find_unsupported_bank(final_host)
+    if unsupported_name is not None:
+        findings.append(
+            f"Hostname '{final_host}' belongs to {unsupported_name}, which is currently outside "
+            "the BankLens reference database (SBI, HDFC Bank, ICICI Bank)."
+        )
+        return ContradictionResult(
+            classification=CLASSIFICATION_UNSUPPORTED_BANK,
+            severity="amber",
+            domain_status="Unsupported bank domain",
+            domain_recognized=False,
+            page_type="Banking website (unsupported)",
+            visual_status="Not compared (outside supported bank references)",
+            recognized_bank_from_domain=unsupported_name,
+            recognized_bank_id_from_domain=None,
+            requested_hostname=req_host,
+            final_hostname=final_host,
+            verified_domains_checked=[],
+            uses_https=uses_https,
+            is_safe_guarantee=False,
+            findings=findings,
+            missing_or_inconclusive=[
+                "This bank is currently outside the BankLens reference database."
+            ],
+        )
+
+    # 2. Unrecognized hostname & capture failed -> Unable to Investigate
     if not observation.success:
         findings.append(
             f"Website could not be captured ({observation.error_code}): {observation.error_message}"
@@ -398,15 +466,19 @@ def detect_contradiction(
         )
 
     findings.append(
-        f"Low visual similarity ({score_pct:.1f}%) and hostname '{final_host}' is not in the trusted registry."
+        "No significant visual resemblance to the supported banking references was detected."
+    )
+    findings.append(
+        f"Hostname '{final_host}' is not in the BankLens banking registry. "
+        "Absence from the registry does not indicate fraud."
     )
     return ContradictionResult(
-        classification=CLASSIFICATION_INCONCLUSIVE,
+        classification=CLASSIFICATION_UNRECOGNIZED,
         severity="amber",
-        domain_status="Unrecognized domain",
+        domain_status="Not a registered bank domain",
         domain_recognized=False,
-        page_type=page_type,
-        visual_status=visual_status,
+        page_type="Non-banking or unrecognized website",
+        visual_status="Insufficient",
         recognized_bank_from_domain=None,
         recognized_bank_id_from_domain=None,
         requested_hostname=req_host,

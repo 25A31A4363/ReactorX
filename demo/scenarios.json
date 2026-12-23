@@ -48,7 +48,7 @@
       "page_file": "unrelated_bookshop.html",
       "simulated_url": "https://harbor-books-catalog.invalid.example/",
       "simulated_hostname": "harbor-books-catalog.invalid.example",
-      "expected_classification": "Inconclusive",
+      "expected_classification": "Unrecognized Website",
       "expected_bank_id": null,
       "expected_recovery": false,
       "description": "Non-banking bookshop storefront with unrelated colours, layout, and branding."
@@ -74,7 +74,7 @@
       "page_file": null,
       "simulated_url": "http://127.0.0.1:__CLOSED_PORT__/login",
       "simulated_hostname": "127.0.0.1",
-      "expected_classification": "Unable to capture",
+      "expected_classification": "Unable to Investigate",
       "expected_bank_id": null,
       "expected_recovery": false,
       "description": "Unreachable local endpoint verifying graceful timeout/connection error handling without fabricated scores."

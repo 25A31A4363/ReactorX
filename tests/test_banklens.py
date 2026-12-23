@@ -32,6 +32,8 @@ from engines.contradiction import (
     CLASSIFICATION_INCONCLUSIVE,
     CLASSIFICATION_OFFICIAL,
     CLASSIFICATION_UNABLE_TO_CAPTURE,
+    CLASSIFICATION_UNRECOGNIZED,
+    CLASSIFICATION_UNSUPPORTED_BANK,
     detect_contradiction,
     evaluate_domain_match,
 )
@@ -198,6 +200,39 @@ def test_unrecognized_domain_capture_failure_returns_unable_to_capture():
     assert not res.recovery.recovery_recommended
 
 
+def test_unsupported_bank_domain_returns_unsupported_bank():
+    real = _real_banks()
+    dummy = np.full((800, 1280, 3), 240, dtype=np.uint8)
+    obs = observe_from_screenshot(dummy, "https://www.axis.bank.in/")
+    res = run_investigation(
+        url="https://www.axis.bank.in/",
+        environment_filter="verified_registry",
+        pre_captured_observation=obs,
+        bank_entries=real,
+    )
+    assert res.contradiction.classification == CLASSIFICATION_UNSUPPORTED_BANK
+    assert res.evidence.identified_bank_name == "Axis Bank"
+    assert "outside the BankLens reference database" in res.evidence.conclusion
+    assert not res.recovery.recovery_recommended
+
+
+def test_unrelated_site_returns_unrecognized_website():
+    real = _real_banks()
+    unrelated = np.full((800, 1280, 3), 240, dtype=np.uint8)
+    cv2.rectangle(unrelated, (0, 0), (1280, 90), (40, 80, 50), -1)
+    obs = observe_from_screenshot(unrelated, "https://github.com/")
+    res = run_investigation(
+        url="https://github.com/",
+        environment_filter="verified_registry",
+        pre_captured_observation=obs,
+        bank_entries=real,
+    )
+    assert res.contradiction.classification == CLASSIFICATION_UNRECOGNIZED
+    assert res.evidence.identified_bank_name == "Not Recognized"
+    assert res.contradiction.visual_status == "Insufficient"
+    assert not res.recovery.recovery_recommended
+
+
 # ---------------------------------------------------------------------------
 # 4. Controlled SBI Visual Impersonation Demo (?demo=sbi-impersonation)
 # ---------------------------------------------------------------------------
@@ -349,7 +384,7 @@ def test_recovery_omits_unverified_login_url_and_blocks_uncertain():
     obs_blank = observe_from_screenshot(blank, "https://unknown-site.example/")
     rec_blank = recognize_bank(obs_blank.features, demo)
     ct_blank = detect_contradiction(obs_blank, rec_blank, all_bank_entries=demo)
-    assert ct_blank.classification == CLASSIFICATION_INCONCLUSIVE
+    assert ct_blank.classification == CLASSIFICATION_UNRECOGNIZED
     assert not recover_verified_destination(rec_blank, ct_blank, demo).recovery_recommended
 
 

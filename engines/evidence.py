@@ -233,11 +233,24 @@ def generate_evidence_report(
     contradiction: ContradictionResult,
 ) -> EvidenceReport:
     """Assemble Engine 04 explainable forensic report and visual evidence artifacts."""
-    # Domain-verified banks retain their real identity even if visual reference is unavailable
+    # Domain-verified banks retain their real identity & exact bank comparison reference
     best = recognition.best_match
     if contradiction.domain_recognized and contradiction.recognized_bank_id_from_domain:
         bank_id = contradiction.recognized_bank_id_from_domain
-        bank_name = contradiction.recognized_bank_from_domain or "Inconclusive"
+        bank_name = contradiction.recognized_bank_from_domain or "Not Recognized"
+        # Ensure Side-by-Side comparison always compares against this exact bank's reference!
+        exact_match = next(
+            (r for r in recognition.rankings if r.bank_id == bank_id),
+            None,
+        )
+        if exact_match is not None:
+            best = exact_match
+    elif contradiction.classification == "Unsupported Bank":
+        bank_id = None
+        bank_name = contradiction.recognized_bank_from_domain or "Unsupported Bank"
+    elif contradiction.classification == "Unrecognized Website":
+        bank_id = None
+        bank_name = "Not Recognized"
     elif best and (recognition.identity_confident or recognition.similarity_level == "high"):
         bank_id = best.bank_id
         bank_name = best.bank_name
@@ -305,16 +318,25 @@ def generate_evidence_report(
             f"Visual verification: {contradiction.visual_status}. "
             "Note: Domain recognition alone does not guarantee complete website safety."
         )
+    elif contradiction.classification == "Unsupported Bank":
+        conclusion = (
+            "Unsupported Bank — This bank is currently outside the BankLens reference database. "
+            f"('{contradiction.final_hostname}' was identified as {bank_name}.)"
+        )
+    elif contradiction.classification == "Unrecognized Website":
+        conclusion = (
+            "No significant visual resemblance to the supported banking references was detected."
+        )
     elif contradiction.classification == "Possible partial impersonation":
         conclusion = (
             f"POSSIBLE PARTIAL IMPERSONATION: '{contradiction.final_hostname}' shows partial visual "
             f"evidence ({score_pct}) without sufficient confidence to confirm a specific bank. "
             "Do not enter banking credentials until verified independently."
         )
-    elif contradiction.classification == "Unable to capture":
+    elif contradiction.classification == "Unable to Investigate":
         conclusion = (
-            f"UNABLE TO CAPTURE: BankLens could not render '{contradiction.requested_hostname}' "
-            f"({observation.error_code}). Visual verification is unavailable; no score was fabricated."
+            f"UNABLE TO INVESTIGATE: BankLens could not capture '{contradiction.requested_hostname}' "
+            f"({observation.error_code}). Visual analysis was not completed."
         )
     else:
         conclusion = (
